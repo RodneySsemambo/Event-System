@@ -25,3 +25,13 @@ php /var/www/html/artisan view:cache || echo "view:cache skipped"
 
 echo "Starting services..."
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
+
+# In start.sh, before starting the tunnel
+ngrok config add-authtoken $NGROK_AUTHTOKEN
+
+# Start ngrok in the background
+echo "Starting ngrok tunnel..."
+nohup ngrok http --domain=lark-dainty-reenact.ngrok-free.dev 80 > /dev/null 2>&1 &
+
+# Wait a moment for the tunnel to establish
+sleep 3

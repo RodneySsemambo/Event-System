@@ -40,6 +40,7 @@ return [
         'base_url'       => env('MARZPAY_BASE_URL', 'https://wallet.wearemarz.com/api/v1'),
         'timeout'        => env('MARZPAY_TIMEOUT', 30),
         'webhook_secret' => env('MARZPAY_WEBHOOK_SECRET'),
+        'proxy'      => env('MARZPAY_PROXY')
     ],
 
     'africastalking' => [

@@ -35,3 +35,9 @@ RUN chmod +x /usr/local/bin/start.sh && \
 EXPOSE 80
 
 CMD ["/usr/local/bin/start.sh"]
+
+# Install ngrok
+RUN wget https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz -O ngrok.tgz \
+    && tar -xzf ngrok.tgz \
+    && mv ngrok /usr/local/bin/ \
+    && rm ngrok.tgz
