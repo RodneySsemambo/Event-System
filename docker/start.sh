@@ -1,6 +1,5 @@
 #!/bin/sh
-# No `set -e` here — we want the container to start even if an artisan
-# command fails (e.g. migrations already done, seeders re-running, etc.)
+# No `set -e` here — we want the container to start even if a command fails
 
 echo "Creating storage directories..."
 mkdir -p /var/www/html/storage/framework/cache/data
@@ -26,15 +25,18 @@ php /var/www/html/artisan config:cache || echo "config:cache skipped"
 php /var/www/html/artisan route:cache || echo "route:cache skipped"
 php /var/www/html/artisan view:cache || echo "view:cache skipped"
 
+# --- NGROK SETUP ---
+if [ -n "$NGROK_AUTHTOKEN" ]; then
+    echo "Configuring ngrok..."
+    ngrok config add-authtoken $NGROK_AUTHTOKEN
+    
+    echo "Starting ngrok tunnel..."
+    nohup ngrok http --domain=lark-dainty-reenact.ngrok-free.dev 80 > /dev/null 2>&1 &
+    sleep 3
+else
+    echo "NGROK_AUTHTOKEN not set, skipping ngrok."
+fi
+# -------------------
+
 echo "Starting services..."
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
-
-# In start.sh, before starting the tunnel
-ngrok config add-authtoken $NGROK_AUTHTOKEN
-
-# Start ngrok in the background
-echo "Starting ngrok tunnel..."
-nohup ngrok http --domain=lark-dainty-reenact.ngrok-free.dev 80 > /dev/null 2>&1 &
-
-# Wait a moment for the tunnel to establish
-sleep 3
