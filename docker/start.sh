@@ -18,6 +18,9 @@ php /var/www/html/artisan storage:link || echo "storage:link skipped"
 echo "Running migrations..."
 php /var/www/html/artisan migrate --force || echo "migrations skipped"
 
+echo "Publishing Filament assets..."
+php /var/www/html/artisan filament:assets || true
+
 echo "Caching config..."
 php /var/www/html/artisan config:cache || echo "config:cache skipped"
 php /var/www/html/artisan route:cache || echo "route:cache skipped"
