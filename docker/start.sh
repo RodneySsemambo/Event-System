@@ -15,7 +15,7 @@ echo "Linking storage..."
 php /var/www/html/artisan storage:link || echo "storage:link skipped"
 
 echo "Running migrations..."
-php /var/www/html/artisan migrate --force || echo "migrations skipped"
+php /var/www/html/artisan migrate --force
 
 echo "Publishing Filament assets..."
 php /var/www/html/artisan filament:assets || true
