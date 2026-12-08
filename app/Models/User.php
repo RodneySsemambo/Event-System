@@ -38,17 +38,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        // Strictly check if the database column is 'admin'
-        // OR if they have the Spatie role 'super_admin'
-        if ($this->role === 'admin') {
-            return true;
-        }
-
-        if ($this->hasRole('super_admin')) {
-            return true;
-        }
-
-        return false;
+        return $this->hasRole('admin') || $this->hasRole('super_admin');
     }
 
     //-----Relationships----------------
