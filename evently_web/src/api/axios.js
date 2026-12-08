@@ -1,20 +1,21 @@
 import axios from 'axios';
 
-// Backend API root. All Laravel routes live under /api,
-// so we include it here to keep call sites clean (api.get('/me')).
-const baseURL =
-  import.meta.env.VITE_API_URL || 'http://localhost:8000';
+// Normalize: strip trailing slashes and a trailing /api if present,
+// then append exactly one /api. Works whether VITE_API_URL is
+// "https://host" or "https://host/api".
+const rawBase = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const host = rawBase.replace(/\/+$/, '').replace(/\/api$/, '');
+const baseURL = `${host}/api`;
 
 const api = axios.create({
-  baseURL: `${baseURL}/api`,   // ⚠️ add /api — your routes are under /api/*
-  withCredentials: false,      // ⚠️ token auth, NOT cookies
+  baseURL,
+  withCredentials: false,
   headers: {
     Accept: 'application/json',
     'Content-Type': 'application/json',
   },
 });
 
-// Attach the Bearer token to every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('auth_token');
   if (token && token !== 'undefined' && token !== 'null') {
@@ -23,24 +24,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Global 401 handler: clear stale token and bounce to login
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('auth_token');
-      // Optional: redirect to login if not already there
-      // if (!window.location.pathname.includes('/login')) {
-      //   window.location.href = '/login';
-      // }
     }
     return Promise.reject(error);
   }
 );
 
-// Kept for backward compatibility with AuthContext.
-// With token auth there is no CSRF cookie to fetch — this is a no-op.
-// You can safely call it; it just resolves immediately.
+// No-op kept for backward compatibility with AuthContext
 export async function ensureCsrfCookie() {
   return Promise.resolve();
 }
