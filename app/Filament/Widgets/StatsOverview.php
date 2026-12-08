@@ -96,7 +96,7 @@ class StatsOverview extends BaseWidget
                 ->color($appUp ? 'success' : 'danger'),
 
             Stat::make('Integrator Status', $integratorUp ? 'Online' : 'Offline')
-                ->description('NylonPay connection')
+                ->description('Marzpay connection')
                 ->descriptionIcon($integratorUp ? 'heroicon-o-check-circle' : 'heroicon-o-x-circle')
                 ->color($integratorUp ? 'success' : 'danger'),
         ];
