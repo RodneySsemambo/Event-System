@@ -206,7 +206,7 @@ export default function MyBookings() {
                       {!isProvider && booking.status === 'pending' && booking.payment?.status !== 'successful' && (
                         <>
                           <span className="booking-card__note">
-                            Waiting for the provider to confirm. You'll be able to pay once accepted.
+                            Waiting for the provider to confirm. You'll be able to chat on whatsapp once confirmed.
                           </span>
                           <button
                             className="ui-btn ui-btn--ghost ui-btn--sm"
@@ -217,47 +217,9 @@ export default function MyBookings() {
                         </>
                       )}
 
-                      {!isProvider && booking.status === 'accepted' && (
-                        <>
-                          {booking.payment?.status === 'successful' ? (
-                            <>
-                              <span className="booking-card__paid">Paid ✓</span>
-                              {booking.provider_profile?.whatsapp_number && (
-                                <WhatsAppButton
-                                  whatsappNumber={booking.provider_profile.whatsapp_number}
-                                  providerName={booking.provider_profile.business_name}
-                                />
-                              )}
-                            </>
-                          ) : booking.payment?.status === 'pending' ? (
-                            <>
-                              <span className="booking-card__pending">
-                                Payment pending — approve the prompt on your phone
-                              </span>
-                              {booking.provider_profile?.whatsapp_number && (
-                                <WhatsAppButton
-                                  whatsappNumber={booking.provider_profile.whatsapp_number}
-                                  providerName={booking.provider_profile.business_name}
-                                />
-                              )}
-                            </>
-                          ) : (
-                            <>
-                              <button
-                                className="ui-btn ui-btn--primary ui-btn--sm"
-                                onClick={() => setPayingId(booking.id)}
-                              >
-                                Pay now
-                              </button>
-                              <span className="booking-card__note">
-                                Chat on WhatsApp unlocks once payment is confirmed.
-                              </span>
-                            </>
-                          )}
-                        </>
-                      )}
+                   
 
-                      {!isProvider && booking.status === 'completed' && (
+                      {!isProvider && booking.status === 'accepted' && (
                         <>
                           {booking.provider_profile?.whatsapp_number && (
                             <WhatsAppButton
