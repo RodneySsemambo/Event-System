@@ -280,20 +280,7 @@ export default function MyBookings() {
                       </div>
                     )}
 
-                    {payingId === booking.id && (
-                      <div className="booking-card__review-form" onClick={(e) => e.stopPropagation()}>
-                        <PaymentForm
-                          booking={booking}
-                          onCancel={() => setPayingId(null)}
-                          onSuccess={(payment) => {
-                            setBookings((prev) =>
-                              prev.map((b) => (b.id === booking.id ? { ...b, payment } : b))
-                            );
-                            setPayingId(null);
-                          }}
-                        />
-                      </div>
-                    )}
+                   
                   </article>
                 );
               })}
