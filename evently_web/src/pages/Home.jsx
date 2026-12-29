@@ -6,6 +6,7 @@ import './Home.css';
 import Testimonials from '../components/Testimonials';
 import Footer from '../components/Footer';
 import Showcase from '../components/Showcase';
+import ReviewsShowcase from '../components/ReviewsShowcase';
 
 export default function Home() {
   return (
@@ -14,7 +15,8 @@ export default function Home() {
       <Hero />
       <ImageTextSection />
       <Showcase />
-            <HowItWorks />
+      <HowItWorks />
+      <ReviewsShowcase />  
 
       <Testimonials/>
      
