@@ -194,7 +194,7 @@ export default function MyBookings() {
                         </>
                       )}
 
-                      {isProvider && booking.status === 'accepted'  (
+                      {isProvider && booking.status === 'accepted' && (
                         <button
                           className="ui-btn ui-btn--primary ui-btn--sm"
                           onClick={(e) => handleAction('complete', booking, e)}
@@ -203,10 +203,10 @@ export default function MyBookings() {
                         </button>
                       )}
 
-                      {!isProvider && booking.status === 'pending'  && (
+                      {!isProvider && booking.status === 'pending' && booking.payment?.status !== 'successful' && (
                         <>
                           <span className="booking-card__note">
-                            Waiting for the provider to confirm. You'll be able to chat on whatsapp .
+                            Waiting for the provider to confirm. You'll be able to chat on whatsapp once confirmed.
                           </span>
                           <button
                             className="ui-btn ui-btn--ghost ui-btn--sm"
@@ -227,7 +227,7 @@ export default function MyBookings() {
                               providerName={booking.provider_profile.business_name}
                             />
                           )}
-                          {!booking.review  (
+                          {!booking.review && reviewingId !== booking.id && (
                             <button
                               className="ui-btn ui-btn--primary ui-btn--sm"
                               onClick={() => setReviewingId(booking.id)}
@@ -235,7 +235,7 @@ export default function MyBookings() {
                               Leave a review
                             </button>
                           )}
-                          {booking.review  (
+                          {booking.review && (
                             <span className="booking-card__reviewed">Reviewed ✓</span>
                           )}
                         </>
