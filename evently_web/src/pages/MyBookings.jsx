@@ -10,8 +10,6 @@ import {
 } from '../api/bookings';
 import ReviewForm from '../components/ReviewForm';
 import WhatsAppButton from '../components/WhatsAppButton';
-import PaymentForm from '../components/PaymentForm';
-import AcceptForm from '../components/AcceptForm';
 import BookingModal from '../components/BookingModal';
 import './MyBookings.css';
 
@@ -19,8 +17,6 @@ export default function MyBookings() {
   const { user } = useAuth();
   const [bookings, setBookings] = useState(null);
   const [reviewingId, setReviewingId] = useState(null);
-  const [payingId, setPayingId] = useState(null);
-  const [acceptingId, setAcceptingId] = useState(null);
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [error, setError] = useState(null);
 
@@ -55,6 +51,7 @@ export default function MyBookings() {
     if (e) e.stopPropagation();
 
     const actions = {
+      accept: () => updateBookingStatus(booking.id, 'accepted'),
       decline: () => updateBookingStatus(booking.id, 'declined'),
       cancel: () => cancelBooking(booking.id),
       complete: () => completeBooking(booking.id),
@@ -132,10 +129,10 @@ export default function MyBookings() {
                   : booking.provider_profile?.business_name;
 
                 return (
-                  <article 
-                    key={booking.id} 
+                  <article
+                    key={booking.id}
                     ref={(el) => (cardRefs.current[booking.id] = el)}
-                    className="booking-card" 
+                    className="booking-card"
                     onClick={() => setSelectedBooking(booking)}
                     style={{ cursor: 'pointer' }}
                   >
@@ -177,16 +174,17 @@ export default function MyBookings() {
                     )}
 
                     <div className="booking-card__actions" onClick={(e) => e.stopPropagation()}>
+                      {/* PROVIDER: pending request — accept directly, no payment */}
                       {isProvider && booking.status === 'pending' && (
                         <>
-                          <button 
-                            className="ui-btn ui-btn--primary ui-btn--sm" 
-                            onClick={() => setAcceptingId(booking.id)}
+                          <button
+                            className="ui-btn ui-btn--primary ui-btn--sm"
+                            onClick={(e) => handleAction('accept', booking, e)}
                           >
                             Accept
                           </button>
-                          <button 
-                            className="ui-btn ui-btn--danger ui-btn--sm" 
+                          <button
+                            className="ui-btn ui-btn--danger ui-btn--sm"
                             onClick={(e) => handleAction('decline', booking, e)}
                           >
                             Decline
@@ -194,19 +192,11 @@ export default function MyBookings() {
                         </>
                       )}
 
-                      {/* {isProvider && booking.status === 'accepted' && (
-                        <button
-                          className="ui-btn ui-btn--primary ui-btn--sm"
-                          onClick={(e) => handleAction('accepted', booking, e)}
-                        >
-                          Mark completed
-                        </button>
-                      )} */}
-
-                      {!isProvider && booking.status === 'pending' && booking.payment?.status !== 'successful' && (
+                      {/* CLIENT: pending request — wait for provider, can cancel */}
+                      {!isProvider && booking.status === 'pending' && (
                         <>
                           <span className="booking-card__note">
-                            Waiting for the provider to confirm. You'll be able to chat on whatsapp once confirmed.
+                            Waiting for the provider to confirm. You'll be able to chat on WhatsApp once confirmed.
                           </span>
                           <button
                             className="ui-btn ui-btn--ghost ui-btn--sm"
@@ -217,8 +207,7 @@ export default function MyBookings() {
                         </>
                       )}
 
-                   
-
+                      {/* CLIENT: accepted — WhatsApp chat + review, no payment gate */}
                       {!isProvider && booking.status === 'accepted' && (
                         <>
                           {booking.provider_profile?.whatsapp_number && (
@@ -251,21 +240,6 @@ export default function MyBookings() {
                       )}
                     </div>
 
-                    {acceptingId === booking.id && (
-                      <div className="booking-card__review-form" onClick={(e) => e.stopPropagation()}>
-                        <AcceptForm
-                          booking={booking}
-                          onCancel={() => setAcceptingId(null)}
-                          onAccepted={(updated) => {
-                            setBookings((prev) =>
-                              prev.map((b) => (b.id === updated.id ? { ...b, ...updated } : b))
-                            );
-                            setAcceptingId(null);
-                          }}
-                        />
-                      </div>
-                    )}
-
                     {reviewingId === booking.id && (
                       <div className="booking-card__review-form" onClick={(e) => e.stopPropagation()}>
                         <ReviewForm
@@ -279,19 +253,17 @@ export default function MyBookings() {
                         />
                       </div>
                     )}
-
-                   
                   </article>
                 );
               })}
             </div>
           )}
         </div>
-        
-        <BookingModal 
-          booking={selectedBooking} 
-          onClose={() => setSelectedBooking(null)} 
-          isProvider={isProvider} 
+
+        <BookingModal
+          booking={selectedBooking}
+          onClose={() => setSelectedBooking(null)}
+          isProvider={isProvider}
         />
       </main>
     </>
