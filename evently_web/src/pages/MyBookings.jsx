@@ -57,7 +57,6 @@ export default function MyBookings() {
     const actions = {
       decline: () => updateBookingStatus(booking.id, 'declined'),
       cancel: () => cancelBooking(booking.id),
-      complete: () => completeBooking(booking.id),
     };
 
     try {
