@@ -57,6 +57,7 @@ export default function MyBookings() {
     const actions = {
       decline: () => updateBookingStatus(booking.id, 'declined'),
       cancel: () => cancelBooking(booking.id),
+      complete: () => completeBooking(booking.id),
     };
 
     try {
@@ -193,7 +194,7 @@ export default function MyBookings() {
                         </>
                       )}
 
-                      {isProvider && booking.status === 'accepted' && (
+                      {isProvider && booking.status === 'accepted'  (
                         <button
                           className="ui-btn ui-btn--primary ui-btn--sm"
                           onClick={(e) => handleAction('complete', booking, e)}
@@ -202,10 +203,10 @@ export default function MyBookings() {
                         </button>
                       )}
 
-                      {!isProvider && booking.status === 'pending' && booking.payment?.status !== 'successful' && (
+                      {!isProvider && booking.status === 'pending'  && (
                         <>
                           <span className="booking-card__note">
-                            Waiting for the provider to confirm. You'll be able to chat on whatsapp once confirmed.
+                            Waiting for the provider to confirm. You'll be able to chat on whatsapp .
                           </span>
                           <button
                             className="ui-btn ui-btn--ghost ui-btn--sm"
@@ -226,7 +227,7 @@ export default function MyBookings() {
                               providerName={booking.provider_profile.business_name}
                             />
                           )}
-                          {!booking.review && reviewingId !== booking.id && (
+                          {!booking.review  (
                             <button
                               className="ui-btn ui-btn--primary ui-btn--sm"
                               onClick={() => setReviewingId(booking.id)}
@@ -234,7 +235,7 @@ export default function MyBookings() {
                               Leave a review
                             </button>
                           )}
-                          {booking.review && (
+                          {booking.review  (
                             <span className="booking-card__reviewed">Reviewed ✓</span>
                           )}
                         </>
