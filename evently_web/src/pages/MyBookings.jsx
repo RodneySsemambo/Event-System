@@ -194,14 +194,14 @@ export default function MyBookings() {
                         </>
                       )}
 
-                      {isProvider && booking.status === 'accepted' && (
+                      {/* {isProvider && booking.status === 'accepted' && (
                         <button
                           className="ui-btn ui-btn--primary ui-btn--sm"
                           onClick={(e) => handleAction('accepted', booking, e)}
                         >
                           Mark completed
                         </button>
-                      )}
+                      )} */}
 
                       {!isProvider && booking.status === 'pending' && booking.payment?.status !== 'successful' && (
                         <>
@@ -227,7 +227,7 @@ export default function MyBookings() {
                               providerName={booking.provider_profile.business_name}
                             />
                           )}
-                          {!booking.review && reviewingId === booking.id && (
+                          {!booking.review && reviewingId !== booking.id && (
                             <button
                               className="ui-btn ui-btn--primary ui-btn--sm"
                               onClick={() => setReviewingId(booking.id)}
