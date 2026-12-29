@@ -10,9 +10,9 @@ class ReviewService
 {
     public function create(Booking $booking, array $data): Review
     {
-        if ($booking->status !== 'completed') {
+        if ($booking->status !== 'accepted') {
             throw ValidationException::withMessages([
-                'booking' => ['You can only review a completed booking.'],
+                'booking' => ['You can only review an accepted booking.'],
             ]);
         }
 

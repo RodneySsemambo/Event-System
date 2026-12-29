@@ -56,7 +56,6 @@ export default function Navbar({ forceSolid = false }) {
 )}
                 {isProvider && (
   <>
-    <Link to="/earnings" className="nav__link">Earnings</Link>
   </>
 )}
                 <Link to="/bookings" className="nav__link">Bookings</Link>
@@ -144,7 +143,6 @@ export default function Navbar({ forceSolid = false }) {
 )}
                   {isProvider && (
   <>
-    <Link to="/earnings" className="nav__drawer-link">Earnings</Link>
   </>
 )}
             <Link to="/bookings" className="nav__drawer-link">Bookings</Link>
