@@ -3,9 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PortfolioItem;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
 
 class ShowcaseController extends Controller
 {
@@ -14,18 +12,13 @@ class ShowcaseController extends Controller
         try {
             $items = PortfolioItem::query()
                 ->with(['providerProfile.category'])
-                ->when(
-                    Schema::hasColumn('provider_profiles', 'verification_status'),
-                    fn($q) => $q->orderByDesc(
-                        DB::raw("(SELECT verification_status = 'verified' FROM provider_profiles WHERE provider_profiles.id = portfolio_items.provider_profile_id) DESC")
-                    )
-                )
-                ->latest('portfolio_items.created_at')
+                ->latest('created_at')
                 ->take(12)
                 ->get()
+                ->sortByDesc(fn($item) => $item->providerProfile?->verification_status === 'verified' ? 1 : 0)
+                ->values()
                 ->map(function ($item) {
                     $profile = $item->providerProfile;
-
                     if (!$profile) return null;
 
                     return [
@@ -46,7 +39,9 @@ class ShowcaseController extends Controller
 
             return response()->json($items);
         } catch (\Throwable $e) {
-            Log::error('Showcase failed: ' . $e->getMessage());
+            Log::error('Showcase failed: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString(),
+            ]);
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
