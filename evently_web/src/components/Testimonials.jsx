@@ -45,12 +45,10 @@ export default function Testimonials() {
       <div className="testimonials__inner">
         <header className="testimonials__head">
           <div>
-            <p className="testimonials__kicker">What people say</p>
-            <h2 className="testimonials__heading">Reviews from real events.</h2>
+            <p className="testimonials__kicker">What clients say</p>
+            <h2 className="testimonials__heading">Trusted by real clients.</h2>
           </div>
-          <p className="testimonials__lead">
-            Every review is tied to a completed booking. No anonymous ratings, no paid placements.
-          </p>
+          
         </header>
 
         {loading ? (
