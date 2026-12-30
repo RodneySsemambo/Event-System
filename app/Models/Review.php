@@ -27,11 +27,11 @@ class Review extends Model
 
     public function clientProfile()
     {
-        return $this->belongsTo(ClientProfile::class);
+        return $this->belongsTo(ClientProfile::class, 'client_profile_id');
     }
 
     public function providerProfile()
     {
-        return $this->belongsTo(ProviderProfile::class);
+        return $this->belongsTo(ProviderProfile::class, 'provider_profile_id');
     }
 }
