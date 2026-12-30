@@ -65,7 +65,7 @@ export default function Navbar({ forceSolid = false }) {
               <>
                 <Link to="/search" className="nav__link">Browse providers</Link>
                 <a href="/#how-it-works" className="nav__link">How it works</a>
-                <a href="/#testimonials" className="nav__link">Reviews</a>
+                <a href="/#reviews-showcase" className="nav__link">Reviews</a>
               </>
             )}
           </div>
@@ -159,7 +159,7 @@ export default function Navbar({ forceSolid = false }) {
           <>
             <Link to="/search" className="nav__drawer-link">Browse providers</Link>
             <a href="/#how-it-works" className="nav__drawer-link">How it works</a>
-            <a href="/#testimonials" className="nav__drawer-link">Reviews</a>
+            <a href="/#reviews-showcase" className="nav__drawer-link">Reviews</a>
             <div className="nav__drawer-actions">
               <Link to="/login" className="ui-btn ui-btn--ghost">Log in</Link>
               <Link to="/register" className="ui-btn ui-btn--primary">Get started</Link>
