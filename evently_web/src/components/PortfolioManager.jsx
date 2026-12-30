@@ -14,16 +14,6 @@ export default function PortfolioManager({ providerId, items, onChange }) {
   const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
 
-  const formData = new FormData();
-formData.append('image', file);          // ← must match Laravel rule name
-formData.append('caption', caption || '');
-formData.append('media_type', file.type.startsWith('video') ? 'video' : 'image');
-
-api.post(`/api/provider-profiles/${providerId}/portfolio`, formData)
-  .then((res) => onChange([...items, res.data]))
-    .catch((err) => alert(err.response?.data?.message || 'Upload failed'));
-  
-  
   async function handleUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
