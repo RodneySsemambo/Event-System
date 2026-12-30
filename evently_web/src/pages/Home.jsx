@@ -16,8 +16,8 @@ export default function Home() {
       <ImageTextSection />
       <Showcase />
       <HowItWorks />
-      <ReviewsShowcase />  
-
+      <ReviewsShowcase /> 
+      <Showcase/>
       <Testimonials/>
      
 <Footer/>
