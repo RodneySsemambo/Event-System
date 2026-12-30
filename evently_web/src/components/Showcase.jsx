@@ -70,12 +70,12 @@ export default function Showcase() {
     track.scrollBy({ left: direction * step, behavior: 'smooth' });
   }
 
-if (!loading && reviews.length === 0) {
+if (!loading && slides.length === 0) {
   return (
-    <section className="reviews-showcase">
-      <div className="reviews-showcase__inner">
+    <section className="showcase">
+      <div className="showcase__inner">
         <p style={{ padding: 24, color: '#888' }}>
-          No reviews yet — leave a review on an accepted booking to populate this section.
+          No showcase work yet — add portfolio items as a verified provider.
         </p>
       </div>
     </section>
