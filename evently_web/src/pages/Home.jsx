@@ -17,6 +17,7 @@ export default function Home() {
       <Showcase />
       <HowItWorks />
       <ReviewsShowcase /> 
+      <Testimonials/>
      
 <Footer/>
       
