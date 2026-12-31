@@ -13,6 +13,21 @@ export default function Showcase() {
   const [loading, setLoading] = useState(true);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [error, setError] = useState(null); 
+
+  useEffect(() => {
+  api.get('/api/showcase')
+    .then((res) => {
+      console.log('Showcase data from API:', res.data);
+      setSlides(res.data || []);
+    })
+    .catch((err) => {
+      console.error('Showcase API failed:', err);
+      setError(err.response?.data?.message || err.message || 'Failed to load showcase');
+      setSlides([]);
+    })
+    .finally(() => setLoading(false));
+}, []);
 
   useEffect(() => {
     api.get('/api/showcase')
@@ -74,8 +89,8 @@ if (!loading && slides.length === 0) {
   return (
     <section className="showcase">
       <div className="showcase__inner">
-        <p style={{ padding: 24, color: '#888' }}>
-          No showcase work yet — add portfolio items as a verified provider.
+        <p style={{ padding: 24, color: '#c00' }}>
+          Showcase error: {error || 'No showcase work yet'}
         </p>
       </div>
     </section>
